@@ -864,3 +864,145 @@ Accessing another user's profile after modifying the ID is an IDOR vulnerability
 - Whenever an identifier appears in a request, a pentester should consider whether modifying it could expose unauthorized data.
   THE FIRST QUESTION A PENTESTER SHOULD ASK IS:
   What happens if I modify this parameter?
+
+### DAY 12 - CROSS - SITE SCRIPTING (XSS)
+## OBJECTIVE
+To understand what Cross-Site Scripting (XSS) is, why it occurs, how attackers exploit it, the different types of XSS, and how penetration testers identify and investigate XSS vulnerabilities during web application security testing.
+
+## WHAT IS CROSS - SITE SCRIPTING (XSS)
+Cross-site scripting is a web application security vulnerability that allows an attacker to inject malicious client-side script, such as javaScript into a legitimate website in order to execute them in other user's browser.
+    XSS occurs because application accept and displays user input without properly validating, sanitizing, and safely encoding it before sending it to the browser.
+
+## WHY IS XSS DANGEROUS?
+A successful XSS attack may allow an attacker to:
+- Execute malicious JavaScript in another user's browser.
+- Steal session cookies (if they are not protected by the HttpOnly attribute).
+- Impersonate authenticated users through session hijacking.
+- Modify web page content.
+- Redirect users to malicious websites.
+- Capture user input such as login credentials.
+- Perform actions on behalf of authenticated users.
+
+## TYPES OF XSS
+1. REFLECTED XSS:
+Reflected XSS occurs when an application immediately returns user input in the HTTP response without safely handling it.
+Example Flow:
+User Input → Server Processing → Immediate Response
+Example:
+/search?q=laptop
+If the application reflects the input without proper output encoding, malicious JavaScript may execute in the browser.
+
+2. STORED XXS:
+Stored XSS occurs when application accept user input, stores it in the database and displays it later whenever a user visit the application.
+COMMON LOCATIONS INCLUDES:
+- Comment sections
+- Forums
+- User profiles
+- Product reviews
+- Chat systems
+Flow:
+User Input → Stored in Database → Displayed Later → Script Executes
+
+3. DOM-BASED XSS (DOCUMENT OBJECT MODEL)
+This occurs when application accept input but the input is being processed by the javaScript browser and inserts into the page in an unsafe way, without the server changing anything. The vulnerability exists entirely in the browser without requiring the server to reflect the malicious input.
+Work flow:
+User Input → Browser JavaScript → DOM Update → Script Executes
+
+## COMMON USER-CONTROLLED INPUT
+Examples of locations where attackers may attempt XSS include:
+- Search boxes
+- Comment sections
+- Contact forms
+- Registration forms
+- Profile update pages
+- URL parameters
+- Feedback forms
+
+## PENTESTER MINDSET DURING XSS TESTING
+Whenever I discover user-controlled input, I should ask:
+- Does the application accept my input?
+- Is my input reflected back to me?
+- Where is my input displayed?
+- Is my input treated as plain text or executable JavaScript?
+- Is the input displayed only to me or to other users?
+- Can another user trigger my input?
+
+## TYPICAL XSS TESTING FLOW
+
+User Input
+
+↓
+
+Application Processes Input
+
+↓
+
+Application Returns Output
+
+↓
+
+Observe How the Browser Renders the Output
+
+## DIFFERENCE BETWEEN XSS AND IDOR
+XSS
+Focuses on:
+- User-controlled input
+- Reflection of input
+- JavaScript execution
+- Browser Behaviour
+
+  Typical Questions:
+- Is my input reflected?
+- Is it executed as JavaScript?
+- Where does my input appear?
+
+IDOR
+Focuses on:
+- Parameters
+- Resource ownership
+- Authorization
+
+Typical Questions:
+- Can I modify this parameter?
+- Can I access another user's resource?
+- Does the application verify ownership?
+
+## INDICATORS THAT MAY SUGGEST XSS
+Interesting pages include:
+- Search pages
+- Comment sections
+- Review systems
+- User profile pages
+- Contact forms
+These pages often accept and display user-controlled input.
+
+## PREVENTING XSS
+Developers can reduce the risk of XSS by:
+- Validating user input.
+- Encoding output before displaying it.
+- Sanitizing dangerous characters where appropriate.
+- Using Content Security Policy (CSP).
+- Setting cookies with the HttpOnly attribute.
+- Avoiding unsafe JavaScript functions that insert raw HTML.
+
+## SKILLS PRACTICED 
+- Understanding XSS fundamentals.
+- Identifying user-controlled input.
+- Differentiating Reflected, Stored, and DOM-Based XSS.
+- Developing an XSS testing mindset.
+- Comparing XSS with IDOR.
+- Understanding defensive measures against XSS.
+
+
+## KEY TAKEAWAYS
+- XSS allows attackers to execute malicious JavaScript in another user's browser.
+- User-controlled input should never be trusted.
+- Applications must safely validate, sanitize, and encode user input before displaying it.
+- Search boxes, comments, and forms are common XSS targets.
+- Pentesters investigate how applications process and display user input.
+- XSS is different from IDOR: XSS focuses on script execution, while IDOR focuses on unauthorized access caused by broken authorization.
+
+
+
+
+
