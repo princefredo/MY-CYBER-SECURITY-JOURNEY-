@@ -1002,6 +1002,254 @@ Developers can reduce the risk of XSS by:
 - Pentesters investigate how applications process and display user input.
 - XSS is different from IDOR: XSS focuses on script execution, while IDOR focuses on unauthorized access caused by broken authorization.
 
+## DAY 13
+### SQL INJECTION FUNDAMENTALS (Lesson 1)
+
+## WHAT I LEARNED
+SQL Injection is a web vulnerability that occurs when an application handles user-controlled input unsafely before sending it to the database. The vulnerability is not caused by the database itself, but by how the application processes user input.
+I learned that applications constantly communicate with databases to retrieve, store, update, and delete information. User input is a normal part of this communication, but it must always be handled safely.
+# KEY CONCEPTS
+- SQL Injection targets applications that communicate with databases.
+- User-controlled input is necessary for applications to retrieve information.
+- Applications should never trust user input.
+- The vulnerability exists because of unsafe input handling, not because users are allowed to enter data.
+# PENTESTER MINDSET 
+When identifying possible SQL Injection attack surfaces, I should ask:
+- Does this endpoint communicate with a database?
+- Is user-controlled input involved?
+- Does the application validate my input?
+- Does the application safely handle my input before sending it to the database?
+
+## DAY 14
+### UNDERSTANDING DATABASE QUERIES (Lesson 2)
+## WHAT I LEARNED
+A database query is a request sent by the application to the database asking it to retrieve, store, update, or delete information.
+The application acts as a middleman between the user and the database.
+## COMMUNICATION FLOW
+
+User Input
+
+↓
+
+Browser
+
+↓
+
+Server
+
+↓
+
+Application
+
+↓
+
+Database
+
+↓
+
+Application
+
+↓
+
+Server
+
+↓
+
+Browser
+The application sends requests to the database and returns the database's response to the user.
+# EXAMPLES
+- Login pages retrieve user credentials.
+- Search boxes retrieve matching products or information.
+- Product IDs retrieve product information.
+- Employee IDs retrieve employee records.
+
+## DAY 15
+## SAFE AND UNSAFE DATABASE QUERIES (Lesson 3)
+# WHAT I LEARNED
+Applications must safely handle user input before communicating with the database.
+# SECURE APPLICATION
+A secure application:
+- Validates user input.
+- Inspects unexpected input.
+- Treats user input as data.
+- Keeps database instructions separate from user input.
+# INSECURE APPLICATIONS
+An insecure application:
+- Trusts user input.
+- Mixes user input with database instructions.
+- Sends unsafe input directly to the database.
+This unsafe handling creates SQL Injection vulnerabilities.
+
+## DAY 16
+# UNDERSTANDING DATABASE QUERY STRUCTURE (Lesson 4)
+## WHAT I LEARNED
+Databases organize information into:
+# DATABASE
+A collection of electronically stored information.
+# TABLE
+A collection of related records.
+EXAMPLES:
+- Users
+- Products
+- Employees
+- Invoices
+# ROW
+Represents one individual record.
+Example:
+Employee ID 42.
+# COLUMN
+Represents the type of information stored.
+Examples:
+- Username
+- Email
+- Product Name
+- Price
+I learned that IDs are commonly used because they uniquely identify records inside tables.
+
+## DAY 17
+## HOW APPLICATION ASK DATABASE FOR INFORMATIONS (Lesson 5)
+# WHAT I LEARNED 
+Applications communicate with databases using instructions.
+Example:
+Retrieve information from the Products table where Product ID equals 15.
+The application provides the instruction while the user provides the value needed to complete the request.
+# EXAMPLES
+/product?id=15
+Application instruction:
+Retrieve information from the Products table.
+User-controlled data:
+15
+/profile?username=Prince
+Application instruction:
+Retrieve information from the Users table.
+User-controlled data:
+Prince
+I learned that applications need user input because database requests would otherwise be incomplete.
+
+# UNDERSTANDING SQL QUERY LOGIC
+I learned that every database request contains two important parts:
+1. APPLICATION INSTRUCTION
+Written by the developer.
+Example:
+Retrieve information from the Products table.
+2. USER DATA
+Provided by the user.
+Example:
+15
+The application combines these two pieces before communicating with the database.
+This process is completely normal.
+
+# REAL SQL QUERY
+Example SQL query:
+SELECT * FROM Products WHERE id = 15;
+English translation:
+Retrieve all information from the Products table where the Product ID is 15.
+This helped me understand how applications translate user requests into database requests.
+
+### DAY 18
+## WHERE SQL INJECTION IS BORN (Lesson 6)
+# WHAT I LEARNED
+SQL Injection is not caused simply because applications send user input to databases.
+It occurs when applications handle that input unsafely.
+# ROOT CAUSE
+Unsafe handling of user-controlled input.
+A secure application:
+- Treats input as data.
+- Validates input.
+- Separates user input from SQL instructions.
+An insecure application:
+- Mixes user input with SQL instructions.
+- Sends unsafe requests directly to the database.
+## IMPORTANT LESSON
+The database is not responsible for validating user input.
+The application is responsible.
+
+## DAY 19
+### SQL QUERY COMPONENT (Lesson 7)
+# WHAT I LEARNED
+Every SQL query contains different components.
+# SELECT
+Retrieve information.
+# (*)
+Retrieve every column.
+# FROM
+Specify which table to search.
+# WHERE
+Specify which row(s) match the condition.
+Example:
+SELECT * FROM Users WHERE username = 'Prince';
+Translation:
+Retrieve all information from the Users table where the username is Prince.
+This lesson taught me how to translate SQL queries into plain English.
+
+
+## DAY 20
+### KEEPING USERINPUT SEPERATE FROM SQL QUERIES (Lesson 8)
+
+## WHAT I LEARNED
+This is one of the most important SQL Injection concepts.
+Applications always combine:
+- SQL instructions
+- User-controlled data
+This is completely normal.
+However, secure applications always keep these two separate.
+
+## SECURE APPLICATION
+User Input
+
+↓
+
+Treat as Data
+
+↓
+
+Database
+
+## INSECURE APPLICATION
+User Input
+
+↓
+
+Mixed into SQL Instruction
+
+↓
+
+Database
+
+This unsafe handling allows attackers to manipulate how applications communicate with databases.
+## RULES
+A secure application keeps SQL instructions and user data separate.
+## KEY TAKEAWAYS
+- User input is necessary.
+- User input is not dangerous by itself.
+- Unsafe input handling causes SQL Injection.
+- Applications are responsible for validating and safely handling user input.
+- Databases simply execute the instructions they receive.
+# PENSTESTER MINDSET
+Whenever I discover endpoints such as:
+- /login
+- /search?q=laptop
+- /product?id=15
+- /employee?id=42
+- /invoice?id=350
+I should ask:
+- Does this input communicate with the database?
+- Is my input being validated?
+- Does the application treat my input as data?
+- Does the application separate my input from the SQL instruction?
+- Could my input affect how the application communicates with the database?
+These questions help identify potential SQL Injection attack surfaces before attempting to confirm a vulnerability.
+# PERSONAL REFLECTION
+One of the biggest lessons I learned is that SQL Injection is not about memorizing payloads. It is about understanding how applications communicate with databases.
+I now understand:
+- How databases are structured.
+- How applications build database requests.
+- Why user input is required.
+- Why SQL Injection occurs.
+- Why secure applications separate SQL instructions from user data.
+- How to think like a penetration tester when investigating database-driven endpoints.
+
+
 
 
 
