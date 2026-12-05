@@ -274,7 +274,7 @@ These are the simple steps in downloading cisco packet tracer.
 - getent:- it means GET ENTRY. it is used to confirm if the group you created now exist.
 - sudo usermod -aG cyber X Kali: this command is used to add a group in a new department group and -aG means append group,if a user had a group already that command helps to keep the user in his former group while being added to a new one 
 
-# NOTE: Kali linux uses command line interface (CLI) While windows uses Graphics user interface (GUI)
+# NOTE: linux uses command line interface (CLI) While windows os uses Graphics user interface (GUI)
  There are three types of permissions
  - r (Read)= 4
  view file content or list directory
