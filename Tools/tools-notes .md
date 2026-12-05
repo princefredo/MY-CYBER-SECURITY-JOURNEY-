@@ -241,3 +241,44 @@ These are the simple steps in downloading cisco packet tracer.
 - Take the course and then you'd be able to see in the left side 
 - click on it and then you will see the options to download based on your bit.
 - Download packet tracer based on your operating system version.
+
+
+### KALI LINUX BASIC COMMANDS AND WHAT THEY DO IN THE TERMINAL
+ # This are the few commands that was practicalize during the class on the 24th November.
+- Whoami:- these tells you who you are being logged in us in the system. It is more like the name of the user. 
+- Sudo su(Super-user-do switch user):-this command logs you in as a root user (admin user).
+- ls:-this command means LIST. it list all directories in a file.
+- Exit:-it removes you from root user to your normal login user.
+- cd:-it means CHANGE DIRECTORY. It allows you to move from one directory to another in the terminal. 
+- cd(..):- the two dots there takes you one step backward to the home directory. 
+- pwd(print working directory):-it shows you the current directory part that you are in. 
+- Mkdir(Make directory):-it's create a directory for you.e.g mkdir Project.
+- cat:- it is used to create a text file.e.g cat > Project.txt. it also allows you to write inside the text file in your terminal. 
+- cat project.txt:-this command displays the contents of your text file, it is used to view what you typed.
+- cat >>project.txt:-it is used to edit and add a text by writing into the text file.
+- touch:- this command create a file without a text. It means you cannot write inside the file using this command.
+- Nano:-this command is similar to cats but it gives  you a different space where you can type, edit and read a file text.
+- rm:-it means remove. It is used to remove a file.e.g rm project.txt.
+- rm -r:-it means REMOVE RECURSIVELY. It removes all the directory and solve directories. 
+- cp: it means copy. It is used to copy a file to another folder. 
+- mv:-it means move. It moves a far from one directory to another in the terminal. 
+- ls -L:- at least the permission that each users has in a file or directory (R,W,X). 
+> Owner=Read, write, execute
+> Group=Read , execute 
+> Others= execute
+- chmod: it is used to change the file permissions. It changes what permission the owner, group and others has.
+- Chown:- Used to change ownership e.g "sudo Chown root project.txt".it changes the file ownership from you Kali to root(admin)user.
+ 
+## HOW TO CREATE A GROUP IN KALI TERMINAL 
+- sudo groupadd <Cyber x>:- this command is used to create a group 
+- getent:- it means GET ENTRY. it is used to confirm if the group you created now exist.
+- sudo usermod -aG cyber X Kali: this command is used to add a group in a new department group and -aG means append group,if a user had a group already that command helps to keep the user in his former group while being added to a new one 
+
+# NOTE: Kali linux uses command line interface (CLI) While windows uses Graphics user interface (GUI)
+ There are three types of permissions
+ - r (Read)= 4
+ view file content or list directory
+ - W (Write)= 2
+   Modify or delete files
+ - X (Execute)= 1
+   Run as a program or enter directory
