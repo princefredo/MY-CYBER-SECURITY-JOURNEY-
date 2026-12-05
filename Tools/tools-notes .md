@@ -228,3 +228,16 @@ When analyzing a website, a pentester should ask:
 5. Is information leakage present?
 ## IMPORTANT LEARNING
 Headers are valuable sources of intelligence during web reconnaissance and security analysis.
+
+## DOWNLOADING CISCO PACKET TRACER
+These are the simple steps in downloading cisco packet tracer.
+1.) Head to your browser(chrome)
+2.) search for Netacad.com and create an account with them or login
+3.) Click on EXPLORE
+4.) Scroll down to where you can find  cisco packet Tracer
+5.) click on GETTING STARTED WITH CISCO PACKET TRACER
+6.) Click on DOWNLOAD AND USE CISCO PACKET TRACER
+7.) Search for download cisco packet tracer
+8.) Take the course and then you'd be able to see in the left side 
+9.) click on it and then you will see the options to download based on your bit.
+10.) Download packet tracer based on your operating system.
